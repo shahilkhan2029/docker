@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  web:
+    # UPDATED IMAGE TAG: shahilkhan202905/multiservice-app:23f3004443
+    image: shahilkhan202905/multiservice-app:23f3004443
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - cache
+    networks:
+      - app-network
+
+  cache:
+    image: redis:7-alpine
+    container_name: redis_backend
+    expose:
+      - 6379
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
